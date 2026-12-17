@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:campus_barter_test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    secret: test-campus-barter-platform-secret-key-must-be-at-least-64-characters-long
+    expiration-minutes: 120
+    refresh-threshold-minutes: 60
+    refresh-expiration-days: 7
+  upload:
+    dir: ./target/test-uploads
+    max-size-bytes: 5242880
+  seed:
+    enabled: false
